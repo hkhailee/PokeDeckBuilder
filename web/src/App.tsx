@@ -85,9 +85,14 @@ export default function App() {
                     format: "standard",
                 }),
             });
-            if (!res.ok) throw new Error(`API returned ${res.status}`);
+            if (!res.ok) {
+                const body = await res.json().catch(() => null);
+                throw new Error(body?.message ?? `API returned ${res.status}`);
+            }
             const data = await res.json();
             setDeck(data.cards);
+            setCards([]);          // hide search results so the deck is the focus
+            setQuery("");
         } catch (e) {
             setError(e instanceof Error ? e.message : "Deck build failed");
         } finally {
@@ -103,7 +108,7 @@ export default function App() {
             setError(null);
             try {
                 const res = await fetch(
-                    `${API_BASE}/api/cards/search?q=${encodeURIComponent(query)}`
+                    `${API_BASE}/api/cards/search?q=${encodeURIComponent(query)}&limit=100`
                 );
                 if (!res.ok) throw new Error(`API returned ${res.status}`);
                 setCards(await res.json());

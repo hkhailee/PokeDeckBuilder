@@ -15,17 +15,19 @@ public class CardsController(AppDbContext db) : ControllerBase
     [HttpGet("search")]
 
     public async Task<ActionResult> Search(
-        [FromQuery] string q, [FromQuery] int limit = 24, CancellationToken ct = default)
+        [FromQuery] string q, [FromQuery] int limit = 100, CancellationToken ct = default)
     {
         if (string.IsNullOrWhiteSpace(q) || q.Length < 2)
             return Ok(Array.Empty<object>());
 
         var results = await db.Cards
             .Where(c => EF.Functions.ILike(c.Name, $"%{q}%"))
-            .OrderByDescending(c => c.ReleaseDate.HasValue)   // dated cards first
+            .OrderByDescending(c => c.RegulationMark != null && LegalMarks.Contains(c.RegulationMark)) // Standard-legal first
+            .ThenByDescending(c => EF.Functions.ILike(c.Name, $"{q}%"))   // names that start with the query
+            .ThenByDescending(c => c.ReleaseDate.HasValue)   // dated cards first
             .ThenByDescending(c => c.ReleaseDate)
             .ThenBy(c => c.Name)
-            .Take(Math.Clamp(limit, 1, 60))
+            .Take(Math.Clamp(limit, 1, 200))
             .Select(c => new
             {
                 c.Id,

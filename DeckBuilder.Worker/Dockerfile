@@ -11,6 +11,8 @@ FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
 COPY ["DeckBuilder.Worker/DeckBuilder.Worker.csproj", "DeckBuilder.Worker/"]
+COPY ["DeckBuilder.Api/DeckBuilder.Api.csproj", "DeckBuilder.Api/"]
+COPY ["DeckBuilder.Shared/DeckBuilder.Shared.csproj", "DeckBuilder.Shared/"]
 RUN dotnet restore "./DeckBuilder.Worker/DeckBuilder.Worker.csproj"
 COPY . .
 WORKDIR "/src/DeckBuilder.Worker"

@@ -18,8 +18,21 @@ builder.Services.AddCors(o => o.AddPolicy("dev", p =>
 
 var app = builder.Build();                    // ← the dividing line
 
-using (var scope = app.Services.CreateScope())
-    scope.ServiceProvider.GetRequiredService<AppDbContext>().Database.Migrate();
+// Postgres may still be starting (or restarting) when the API boots, so retry migrations for a bit
+for (var attempt = 1; ; attempt++)
+{
+    try
+    {
+        using var scope = app.Services.CreateScope();
+        scope.ServiceProvider.GetRequiredService<AppDbContext>().Database.Migrate();
+        break;
+    }
+    catch (Exception ex) when (attempt < 20)
+    {
+        app.Logger.LogWarning("Database not ready (attempt {Attempt}/20): {Message}", attempt, ex.Message);
+        Thread.Sleep(TimeSpan.FromSeconds(3));
+    }
+}
 
 if (app.Environment.IsDevelopment())
 {
