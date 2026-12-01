@@ -1,0 +1,12 @@
+@DeckBuilder.Api_HostAddress = http://localhost:5080
+
+### Generate a deck from seed cards
+POST {{DeckBuilder.Api_HostAddress}}/api/decks/generate
+Content-Type: application/json
+
+{
+  "seedCardIds": ["sv3-125", "sv3-164", "sv1-191"],
+  "format": "standard"
+}
+
+###

@@ -1,0 +1,33 @@
+:root {
+    --text: #4a4458;
+    --text-h: #08060d;
+    --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+    font: 16px/145% var(--sans);
+    color: var(--text);
+    color-scheme: light;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background:
+    /* faint stars */
+    radial-gradient(1px 1px at 25px 35px, rgba(255,255,255,.9) 50%, transparent 1%), radial-gradient(1px 1px at 120px 90px, rgba(255,255,255,.7) 50%, transparent 61%), radial-gradient(1.5px 1.5px at 200px 160px, rgba(255,255,255,.8) 50%, transparent 51%), 
+    /* nebula wash — purple-shifted */
+    radial-gradient(ellipse at 20% 10%, #d6ccf9 0%, transparent 55%), radial-gradient(ellipse at 80% 30%, #f0d9f7 0%, transparent 55%), radial-gradient(ellipse at 50% 90%, #d8dcfb 0%, transparent 60%), linear-gradient(180deg, #e2d9fa 0%, #d9dcfb 100%);
+    background-size: 240px 240px, 240px 240px, 240px 240px, auto, auto, auto, auto;
+    background-attachment: fixed;
+}
+
+h1, h2 {
+    font-weight: 500;
+    color: var(--text-h);
+}

@@ -1,0 +1,57 @@
+services:
+  deckbuilder.api:
+    image: ${DOCKER_REGISTRY-}deckbuilderapi
+    build:
+      context: .
+      dockerfile: DeckBuilder.Api/Dockerfile
+    environment:
+    - ConnectionStrings__Default=Host=postgres;Database=deckbuilder;Username=deckbuilder;Password=${DB_PASSWORD}
+    - MlService__BaseUrl=http://ml-service:8000
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ml-service:
+        condition: service_healthy
+
+  deckbuilder.worker:
+      image: ${DOCKER_REGISTRY-}deckbuilderworker
+      build:
+        context: .
+        dockerfile: DeckBuilder.Worker/Dockerfile
+      environment:
+        - ConnectionStrings__Default=Host=postgres;Database=deckbuilder;Username=deckbuilder;Password=${DB_PASSWORD}
+        - PokemonTcgApi__ApiKey=${POKEMONTCG_API_KEY}
+      depends_on:
+        postgres:
+          condition: service_healthy
+        deckbuilder.api:
+          condition: service_started
+
+  postgres:
+      image: postgres:17
+      environment:
+        POSTGRES_DB: deckbuilder
+        POSTGRES_USER: deckbuilder
+        POSTGRES_PASSWORD: ${DB_PASSWORD}
+      volumes:
+        - pgdata:/var/lib/postgresql/data
+      ports:
+        - "5432:5432"
+      healthcheck:
+        test: ["CMD-SHELL", "pg_isready -U deckbuilder"]
+        interval: 5s
+        retries: 5
+
+  ml-service:
+    build: ./ml
+    volumes:
+      - ./ml/models:/app/models
+    expose:
+      - "8000"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      retries: 5
+
+volumes:
+  pgdata:

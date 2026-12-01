@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="DeckBuilder.Api/DeckBuilder.Api.csproj" />
+    <Project Path="DeckBuilder.Shared/DeckBuilder.Shared.csproj" />
+    <Project Path="DeckBuilder.Worker/DeckBuilder.Worker.csproj" />
+  </Folder>
+  <Folder Name="/src/ml/" />
+  <Project Path="docker-compose.dcproj">
+    <Build />
+  </Project>
+</Solution>
