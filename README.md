@@ -4,7 +4,7 @@ Building a Pokémon TCG deck from scratch is hard if you don't follow the compet
 
 It's a side project and still a work in progress.
 
-https://github.com/user-attachments/assets/3c55ee13-6d33-42e1-a3b7-381b7b6e2302
+<img width="480" height="500" alt="PokeDeckBuilder-demo" src="https://github.com/user-attachments/assets/7848aff5-ceb2-4472-b13a-0bad82cc0b89" />
 
 ## How it works
 
